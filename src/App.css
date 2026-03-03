@@ -1,1 +1,312 @@
-/* Add your custom css here */
+/* Design Tokens */
+:root {
+  --sd-deep: #023e8a;
+  --sd-blue: #0077b6;
+  --sd-teal: #00b4d8;
+  --sd-light: #caf0f8;
+  --sd-sunset: #f77f00;
+  --sd-amber: #ffd166;
+  --sd-text: #1a2035;
+  --sd-muted: #5c677d;
+  --sd-page-bg: #f0f4f8;
+  --card-radius: 1rem;
+  --band-h: 80px;
+}
+
+/* Global */
+body {
+  background: linear-gradient(
+    135deg,
+    var(--sd-deep) 0%,
+    var(--sd-blue) 55%,
+    var(--sd-teal) 100%
+  );
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--sd-text);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+.navbar-brand {
+  font-family: "Poppins", system-ui, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: linear-gradient(
+    135deg,
+    var(--sd-deep) 0%,
+    var(--sd-blue) 55%,
+    var(--sd-teal) 100%
+  );
+}
+::-webkit-scrollbar-thumb {
+  background: var(--sd-teal);
+  border-radius: 4px;
+}
+
+/* Hero */
+.app-hero {
+  position: relative;
+  /* background: linear-gradient(
+    135deg,
+    var(--sd-deep) 0%,
+    var(--sd-blue) 55%,
+    var(--sd-teal) 100%
+  ); */
+  overflow: hidden;
+  padding: 5rem 1rem 0;
+}
+
+.app-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at 80% 20%,
+      rgba(255, 255, 255, 0.07) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 20% 80%,
+      rgba(247, 127, 0, 0.12) 0%,
+      transparent 50%
+    );
+  pointer-events: none;
+}
+
+.app-hero__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+  padding-bottom: 3.5rem;
+}
+
+.app-hero__title {
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.app-hero__subtitle {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 2.5rem;
+}
+
+.app-hero__stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 0.8rem 2rem;
+}
+
+.app-hero__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+}
+
+.app-hero__stat-num {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: #fff;
+}
+
+.app-hero__stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.app-hero__stat-divider {
+  width: 1px;
+  height: 2rem;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Container & Grid */
+.container {
+  max-width: 80%;
+  margin: 0 auto;
+}
+
+/* TopSpot Card */
+.topspot-card {
+  background: #fff;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  height: 100%;
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.topspot-card--hovered {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 119, 182, 0.18);
+}
+
+/* Band at the top of each card */
+.topspot-band {
+  height: var(--band-h);
+  background: linear-gradient(120deg, var(--sd-deep) 0%, var(--sd-teal) 100%);
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0.5rem 0.9rem;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.topspot-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 110% 0%,
+    rgba(255, 255, 255, 0.12) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.topspot-band__number {
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+
+/* Badge row hidden until hover */
+.topspot-band__info {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 0;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-width 0.3s ease,
+    max-height 0.3s ease,
+    opacity 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.topspot-band__info--visible {
+  max-width: 260px;
+  max-height: 80px;
+  opacity: 1;
+}
+
+.topspot-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  white-space: nowrap;
+  backdrop-filter: blur(4px);
+}
+
+.topspot-badge--distance {
+  background: rgba(247, 127, 0, 0.35);
+  border-color: rgba(255, 209, 102, 0.5);
+}
+
+/* Card body */
+.topspot-body {
+  padding: 1.25rem 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.topspot-title {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--sd-text);
+  margin-bottom: 0.75rem;
+}
+
+.topspot-description {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--sd-muted);
+  flex-grow: 1;
+  margin-bottom: 1.25rem;
+}
+
+.topspot-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(90deg, var(--sd-blue) 0%, var(--sd-teal) 100%);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: none;
+  border-radius: 0.6rem;
+  padding: 0.55rem 1rem;
+  text-decoration: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+  align-self: flex-start;
+}
+
+.topspot-btn:hover {
+  color: #fff;
+  opacity: 0.88;
+  transform: translateX(3px);
+}
+
+/*  Footer */
+.app-footer {
+  background: linear-gradient(90deg, var(--sd-deep) 0%, var(--sd-blue) 100%);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 2rem 1rem;
+  font-size: 0.9rem;
+  margin-top: 3rem;
+}
+
+.app-footer__sub {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.45);
+}

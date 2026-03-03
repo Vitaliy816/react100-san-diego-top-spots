@@ -1,8 +1,33 @@
-# React + Vite
+# San Diego Top Spots – Component Tree + State/Props Flow
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Component Tree (parent/child relationships)
 
-Currently, two official plugins are available:
+App (state owner)
+├─ SkeletonCard
+├─ TopSpots
+│ └─ TopSpot
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## State
+
+- `topspots` – array of spot objects fetched from API
+- `userLocation` – [lat, lng] from browser geolocation, or null
+- `loading` – boolean, true until API data arrives
+
+## Props each child needs
+
+### SkeletonCard
+
+- Placeholder
+
+### TopSpots
+
+- `spots` – the full topspots array
+- `userLocation` – passed through to each TopSpot
+
+### TopSpot
+
+- `name` – string
+- `description` – string
+- `location` – [lat, lng]
+- `userLocation` – [lat, lng] or null (used to calculate distance)
+- `index` – number (1-based rank shown on card)
